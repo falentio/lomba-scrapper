@@ -60,12 +60,16 @@ node index.js infolomba nasa
 
 Output: `./data/infolomba.json`, `./data/nasa.json`
 
+Cookies are encrypted with AES‑256‑GCM and committed to the repo. The
+`COOKIE_SECRET` must be set as a GitHub repository secret for CI runs.
+
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.js` | Main scraper |
 | `encrypt-cookies.mjs` | Encrypt browser cookie export |
-| `cookies.json` | Encrypted session cookies (gitignored) |
+| `cookies.json` | Encrypted session cookies (committed) |
 | `.env` | `COOKIE_SECRET` (gitignored) |
 | `data/` | Scraped output per account (gitignored) |
+| `.github/workflows/scrape.yml` | Runs every 12h on 4 accounts, commits data |
